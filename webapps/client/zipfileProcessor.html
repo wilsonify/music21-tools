@@ -1,5 +1,5 @@
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
-<html xmlns="http://www.w3.org/1999/xhtml">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
 <head>
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
 <title>Music21 Zip File Processing</title>
@@ -30,14 +30,14 @@ Clicking Process will return a new zip file with the same file structure as the 
 
 <hr />
 <p class="smaller">Command: 
-<select id='commandSelect'>
+<label for="commandSelect">Command</label><select id='commandSelect'>
 <option value="/allCMajor">Transpose all to key of C (Major or Minor)</option>
 <option value="/addReduction">Add Reduction to score</option>
 <option value="/reduction">Reduction (only returns reduction)</option>
 <option value="/scaleDegrees">Write in scale degrees</option>
 </select><br />
 
-<input  name="file1" type="file" /><br />
+<label for="file1">Score zip file</label><input id="file1" name="file1" type="file" /><br />
 <input type="button" value="Process" onclick="sendForm()" />
 </p>
 </form>

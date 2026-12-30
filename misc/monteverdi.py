@@ -203,11 +203,11 @@ def monteverdiParallels(books=(3,), start=1, end=20, show=True, strict=False):
                     print ("Cannot parse %s, maybe it does not exist..." % (filename))
                     continue
             displayMe = False
-            for i in range(len(c.parts) - 1):
-                #iName = c.parts[i].id
-                ifn = c.parts[i].flat.notesAndRests.stream()
+            for partIdx in range(len(c.parts) - 1):
+                #iName = c.parts[partIdx].id
+                ifn = c.parts[partIdx].flat.notesAndRests.stream()
                 omi = ifn.offsetMap()
-                for j in range(i + 1, len(c.parts)):
+                for j in range(partIdx + 1, len(c.parts)):
                     jName = c.parts[j].id
 
                     jfn = c.parts[j].flat.notesAndRests.stream()

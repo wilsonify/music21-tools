@@ -60,7 +60,7 @@ def partPari(show=True):
     for n in top:
         if 'Note' in n.classes:
             n.pitch = cMinorArpeg.next(n.pitch, stepSize=2)
-            if n.offset != (73 - 1) * 4.0:  # m. 73 is different
+            if abs(n.offset - (73 - 1) * 4.0) > 1e-9:  # m. 73 is different
                 n.duration.quarterLength = 3.0
                 top.insert(n.offset + 3, note.Rest())
             else:
@@ -75,7 +75,7 @@ def partPari(show=True):
     for n in middle:
         if 'Note' in n.classes:
             n.pitch = cMinorArpeg.next(n.pitch, direction=scale.DIRECTION_DESCENDING, stepSize=2)
-            if n.offset != (73 - 1) *4.0:  # m. 73 is different
+            if abs(n.offset - (73 - 1) * 4.0) > 1e-9:  # m. 73 is different
                 n.duration.quarterLength = 3.0
                 middle.insert(n.offset + 3, note.Rest())
             else:

@@ -138,7 +138,7 @@ function Music21interface() {
 		},
 		errorString : function() {
 			var str = "";
-			for (i = 0; i < self.result.responseObj.errorList.length; i++) {
+			for (var i = 0; i < self.result.responseObj.errorList.length; i++) {
 				str += self.result.responseObj.errorList[i] + "<br />";
 			}
 			return str;

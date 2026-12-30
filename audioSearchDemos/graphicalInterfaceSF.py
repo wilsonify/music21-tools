@@ -207,7 +207,7 @@ class SFApp():
         comprovation = False
         while comprovation == False:
             bad = False
-            for yPos in range(0, resY, int(resY / resY)):
+            for yPos in range(0, resY, 1):
                 pixelPosition = yPos * resX + leftCut - numberPixels
                 if pixelPosition >= len(data):
                     bad = False
@@ -237,7 +237,7 @@ class SFApp():
         comprovation = False
         while comprovation == False:
             bad = False
-            for yPos in range(0, resY, int(resY / resY)):
+            for yPos in range(0, resY, 1):
                 pixelPosition = yPos * resX + resX - (rightCut - numberPixels)
                 if pixelPosition >= len(data):
                     bad = False

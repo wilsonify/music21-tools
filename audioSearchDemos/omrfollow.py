@@ -20,11 +20,6 @@ def argmax_index(values):
     return argmax(enumerate(values))
 
 
-if len(_missingImport) > 0:
-    if environLocal['warnings'] in [1, '1', True]:
-        pass
-        #environLocal.warn(common.getMissingImportStr(_missingImport), header='music21:')
-
 import time
 
 def recognizeLuca():

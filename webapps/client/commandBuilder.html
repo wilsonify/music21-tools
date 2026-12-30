@@ -1,5 +1,5 @@
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
-<html xmlns="http://www.w3.org/1999/xhtml">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
 <head>
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
 <title>Music21 Command Builder</title>
@@ -9,7 +9,8 @@
 
 <script language="javascript">
 
-m21 = new Music21interface();
+var m21 = new Music21interface();
+var argList, i, varName;
 
 var embedDiv = document.getElementById('noteflightembed');
 
@@ -45,7 +46,7 @@ function addCommand() {
 	var resultVar = document.getElementById('resultVar').value;
 	var caller = document.getElementById('caller').value;
 	var command = document.getElementById('command').value;
-	var arguments = document.getElementById('arguments').value;
+	var args = document.getElementById('arguments').value;
 	
 	var type = 'function';
 	if(document.getElementById('attribute').checked) {
@@ -53,10 +54,10 @@ function addCommand() {
 	}
 	
 	var arglist = null;
-	if (arguments) {
-		argList = arguments.split(",");
+	if (args) {
+		argList = args.split(",");
 		for(i = 0; i < argList.length; i++) {
-			argList[i] = argList[i].replace(/^\s+|\s+$/g,"");
+			argList[i] = argList[i].trim();
 		}
 	}
 	
@@ -74,7 +75,7 @@ function addCommand() {
 	document.getElementById('commandListDisp').innerHTML += command;
 	if(type != 'attribute') {
 		document.getElementById('commandListDisp').innerHTML += "(";
-		if(arguments) {
+		if(args) {
 			for(i in argList) {
 				if (i > 0) {
 					document.getElementById('commandListDisp').innerHTML += ", ";
@@ -202,13 +203,15 @@ function setup() {
 <div id='noteflightembed'>
 </div>
 <h3> Request JSON</h3>
+<label for="rawJSONRequest" class="visually-hidden">Raw JSON Request</label>
 <textarea id='rawJSONRequest' style="width:700px; height:200px; margin-top:10px">
 </textarea>
 <input id='sendedited' type="button" value="Send Edited Request" onclick="sendRawRequest()" />
 <h3> Response JSON</h3>
+<label for="rawJSONResponse" class="visually-hidden">Raw JSON Response</label>
 <textarea id='rawJSONResponse' style="width:700px; height:200px; margin-top:10px">
 </textarea>
-<input id='sendedited' type="button" value="Show Raw Response" onclick="showRawResponse()" />
+<input id='showrawresponse' type="button" value="Show Raw Response" onclick="showRawResponse()" />
 </div>
 
 <div id='interface'>
@@ -219,34 +222,34 @@ function setup() {
 <h2>Data:</h2>
 <p class="smaller">Enter data you wish to include in the request. May be used by name in later commands </p>
 <p class="smaller">format only needs to be specified for data that needs to be parsed by converter.parse; it is optional for primitives (int, float, bool) and raw strings</p>
- <input id='varName' type="text" style="width:60px" placeholder='varName'/> (
- <input id='fmt' type="text"  style="width:60px" placeholder='format' />) =
- <input id='data' type="text"  style="width:80px" placeholder='data' />
+ <label for="varName" class="visually-hidden">Variable Name</label><input id='varName' type="text" style="width:60px" placeholder='varName'/> (
+ <label for="fmt" class="visually-hidden">Format</label><input id='fmt' type="text"  style="width:60px" placeholder='format' />) =
+ <label for="data" class="visually-hidden">Data</label><input id='data' type="text"  style="width:80px" placeholder='data' />
 <p><input type="button" value="Add Data" onclick="addData()" /></p>
 <p id='dataDictDisp' class="code"> </p>
 <hr />
-<p> Set current score as variable: <input id='currentScoreVar' type="text" value="sc" /> <input type="button" value="Add/Update" onclick="addCurrentScore()" /></p>
+<p> Set current score as variable: <label for="currentScoreVar" class="visually-hidden">Current Score Variable</label><input id='currentScoreVar' type="text" value="sc" /> <input type="button" value="Add/Update" onclick="addCurrentScore()" /></p>
 
 <hr />
 <h2>Commands:</h2>
 <p class="smaller">Note: commands using modules (i.e. corpus.parse) should be listed entirely in the commandName field, leaving the caller field empty</p>
 <p class="smaller">Arguments may be separated by commas.</p>
-Attribute: <input id='attribute' type="checkbox"  style="width:60px" value='1' onchange="toggleAttribute()"/><br />
- <input id='resultVar' type="text" style="width:60px" placeholder='resultVar'/> = 
- <input id='caller' type="text"  style="width:60px" placeholder='caller' />.
- <input id='command' type="text"  style="width:90px" placeholder='commandName' /><span id='functionSpan'>
- (<input id='arguments' type="text"  style="width:60px" placeholder='arguments' />)</span>
+Attribute: <label for="attribute" class="visually-hidden">Attribute</label><input id='attribute' type="checkbox"  style="width:60px" value='1' onchange="toggleAttribute()"/><br />
+ <label for="resultVar" class="visually-hidden">Result Variable</label><input id='resultVar' type="text" style="width:60px" placeholder='resultVar'/> = 
+ <label for="caller" class="visually-hidden">Caller</label><input id='caller' type="text"  style="width:60px" placeholder='caller' />.
+ <label for="command" class="visually-hidden">Command</label><input id='command' type="text"  style="width:90px" placeholder='commandName' /><span id='functionSpan'>
+ (<label for="arguments" class="visually-hidden">Arguments</label><input id='arguments' type="text"  style="width:60px" placeholder='arguments' />)</span>
 <p><input type="button" value="Add Command" onclick="addCommand()" /></p>
 <p id='commandListDisp'  class="code"> </p>
 <hr />
 <h2>Return:</h2>
 <p class="smaller">Select the variables and their format that should be returned in the JSON response </p>
-<p><input id='returnVarName' type="text" width="50" placeHolder='varName'/> (<input id='returnVarFmt' type="text" placeholder='fmt' />)</p>
+<p><label for="returnVarName" class="visually-hidden">Return Variable Name</label><input id='returnVarName' type="text" width="50" placeHolder='varName'/> (<label for="returnVarFmt" class="visually-hidden">Return Variable Format</label><input id='returnVarFmt' type="text" placeholder='fmt' />)</p>
 <p><input type="button" value="Add Return Var" onclick="addReturnVar()" /></p>
 <p id='returnListDisp'  class="code"> </p>
 <hr />
 
-<p> Variable to send to noteflight: <input id='varToNoteflight' type="text" value='sc' /></p>
+<p> Variable to send to noteflight: <label for="varToNoteflight" class="visually-hidden">Variable to Send</label><input id='varToNoteflight' type="text" value='sc' /></p>
 <p class="smaller"> If nonempty, this variable will be automatically added to returnDict with return type 'musicxml' when submitting</p>
 <hr />
 <p><input type="button" value="Send Generated Request" onclick="sendRequest()" /></p>
@@ -255,12 +258,13 @@ Attribute: <input id='attribute' type="checkbox"  style="width:60px" value='1' o
 <h3>Errors:</h3>
 <p id='errorDisp' style="color:red"></p>
 <h3>Results:</h3>
+<label for="resultDisp" class="visually-hidden">Result Display</label>
 <textarea id='resultDisp' style="width:450px; height:100px"></textarea>
 
 
 </div>
 <div id="footer">
-<p id="footer">&nbsp;</p>
+<p id="footerText">&nbsp;</p>
 </div>
 
 </div>

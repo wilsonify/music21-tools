@@ -1,12 +1,12 @@
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
-<html xmlns="http://www.w3.org/1999/xhtml">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
 <head>
 
 <script language="javascript" src="javascript/music21.js"></script>
 
 <script language="javascript">
 
-m21interface = new Music21interface();
+var m21interface = new Music21interface();
 
 </script>
 
@@ -23,7 +23,7 @@ m21interface = new Music21interface();
 <p id='message'></p>
 <form name='form1' id='form1' >
 <b>Command:</b>
-<input id='command' size="50"/>
+<label for="command" class="visually-hidden">Command</label><input id='command' size="50"/>
 <input type='button' onclick="m21interface.sendRequest()" value='Query Music 21' />
 <input type='button' onclick="m21interface.sendRawRequest(document.getElementById('requestxmltextarea').value)" value='Query Music 21 XML with Requst field ' />
 <input type='button' onclick="m21interface.noteflight.sendMusicXMLToNoteflightEmbed('score1',document.getElementById('resultxmltextarea').value)" value='Response to Noteflight' />
@@ -37,15 +37,15 @@ m21interface = new Music21interface();
 <tr>
 	<td width='33%'>
 	Request:<br />
-	<textarea name='resultxmltext' id='requestxmltextarea' rows='100' cols='75' style="width:100%"></textarea><br />
+	<label for="requestxmltextarea" class="visually-hidden">Request XML</label><textarea name='resultxmltext' id='requestxmltextarea' rows='100' cols='75' style="width:100%"></textarea><br />
 	</td>
 	<td width='33%'>
 	Response:<br />
-	<textarea name='' id='realresponse' rows='100' cols='75' style="width:100%"></textarea><br />
+	<label for="realresponse" class="visually-hidden">Response</label><textarea name='' id='realresponse' rows='100' cols='75' style="width:100%"></textarea><br />
 	</td>
     <td width='33%'>
 	XML of Response:<br />
-	<textarea name='resultxmltext' id='resultxmltextarea' rows='100' cols='75' style="width:100%"></textarea><br />
+	<label for="resultxmltextarea" class="visually-hidden">Result XML</label><textarea name='resultxmltext' id='resultxmltextarea' rows='100' cols='75' style="width:100%"></textarea><br />
 	</td>
 	</tr>
 	</table>

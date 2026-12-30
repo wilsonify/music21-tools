@@ -1,5 +1,5 @@
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
-<html xmlns="http://www.w3.org/1999/xhtml">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
 <head>
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
 <title>Untitled Document</title>
@@ -9,13 +9,13 @@
 Posting to /music21/webinterface?a=2
 <form action="/music21/webinterface?a=2" method="post" enctype="multipart/form-data">
 b:<br />
-<input name='b' type="text" value='3' /><br />
+<label for="b">b</label><input id="b" name='b' type="text" value='3' /><br />
 c:<br />
-<input name='c' type="text" value='"bwv7.7"' /><br />
+<label for="c">c</label><input id="c" name='c' type="text" value='"bwv7.7"' /><br />
 
-<input name='uploadedFile' type='file' /><br />
+<label for="uploadedFile">uploadedFile</label><input id="uploadedFile" name='uploadedFile' type='file' /><br />
 json:<br />
-<textarea name='json'  cols="70" rows="50">
+<label for="json">json</label><textarea id="json" name='json'  cols="70" rows="50">
 {
     "dataDict": {
         "myNum":

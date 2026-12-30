@@ -15,7 +15,7 @@ if (sys.argv[1].count(':') == 1):
     if (book1name.count('.xls') == 0):
         book1name += ".xls"
 else:
-    raise ("First name must be in form filename:sheetname")
+    raise Exception("First name must be in form filename:sheetname")
 
 if (sys.argv[2].count(':') == 1):
     (book2name, sheetname2) = sys.argv[2].split(':')
@@ -58,7 +58,7 @@ for i in range(minRows):
         longrow = 1
         extraCells = (totalCells1 - totalCells2)
         minCells = totalCells2
-    elif (totalCells1 > totalCells2):
+    elif (totalCells1 < totalCells2):
         longrow = 2
         extraCells = (totalCells2 - totalCells1)
         minCells = totalCells1

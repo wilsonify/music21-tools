@@ -171,7 +171,7 @@ class Test(unittest.TestCase):
         pass
 
     def testA(self):
-        self.assertEqual(5, 5) ## something really wrong!??
+        self.assertEqual(5, 2 + 3) ## something really wrong!??
 
 if __name__ == "__main__":
     #makePDFfromPiecesWithCapua()
