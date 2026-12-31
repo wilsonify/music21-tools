@@ -51,7 +51,7 @@ def lowerLines():
                     appendNote.lyrics.append(note.Lyric(text="r" + str(rotationNumber), number=2))
                     if rotationNumber in range(13, 22):
                         idx = rotationNumber - 13
-                        if idx < len(correctTranspositions):
+                        if 0 <= idx < len(correctTranspositions):
                             appendNote.transpose(correctTranspositions[idx],
                                                  inPlace=True)
                             appendNote.pitch.simplifyEnharmonic(inPlace=True)
